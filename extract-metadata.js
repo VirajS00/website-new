@@ -10,25 +10,28 @@ const photosDir = path.join(__dirname, 'public', 'photos');
 const outputFile = path.join(photosDir, 'metadata.json');
 
 async function extractMetadata() {
-  const metadataList = [];
-  
-  // Read existing metadata to preserve manual fields (like software, title, etc.)
+  // Read existing metadata to preserve manual edits and manual ordering
   let existingData = [];
   try {
     const fileContent = await fs.readFile(outputFile, 'utf-8');
-    existingData = JSON.parse(fileContent);
+    const parsed = JSON.parse(fileContent);
+    if (Array.isArray(parsed)) {
+      existingData = parsed;
+    }
   } catch (e) {
     // File doesn't exist or is invalid, start fresh
   }
   const existingMap = new Map(existingData.map(item => [item.id, item]));
+  const discoveredMap = new Map();
 
-  const items = await fs.readdir(photosDir, { withFileTypes: true });
+  const items = (await fs.readdir(photosDir, { withFileTypes: true }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const item of items) {
     if (item.isDirectory() && /^\d{4}$/.test(item.name)) {
       const year = item.name;
       const yearDir = path.join(photosDir, year);
-      const files = await fs.readdir(yearDir);
+      const files = (await fs.readdir(yearDir)).sort((a, b) => a.localeCompare(b));
 
       for (const file of files) {
         if (!file.match(/\.(jpg|jpeg|png|webp|avif)$/i)) continue;
@@ -69,12 +72,32 @@ async function extractMetadata() {
             }
           }
           
-          metadataList.push(merged);
+          discoveredMap.set(id, merged);
           console.log(`Extracted metadata for ${year}/${file}`);
         } catch (err) {
           console.error(`Error reading ${year}/${file}:`, err.message);
         }
       }
+    }
+  }
+
+  // Keep existing entries in their exact manual order (skipping files removed from disk)
+  const metadataList = [];
+  for (const existingItem of existingData) {
+    const updated = discoveredMap.get(existingItem.id);
+    if (updated) {
+      metadataList.push(updated);
+      discoveredMap.delete(existingItem.id);
+    }
+  }
+
+  // Insert newly discovered photos after the last existing photo of the same year, or at the end
+  for (const newItem of discoveredMap.values()) {
+    const lastYearIndex = metadataList.findLastIndex(item => item.year === newItem.year);
+    if (lastYearIndex !== -1) {
+      metadataList.splice(lastYearIndex + 1, 0, newItem);
+    } else {
+      metadataList.push(newItem);
     }
   }
 
