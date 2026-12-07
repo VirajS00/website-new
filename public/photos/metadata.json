@@ -1484,6 +1484,68 @@
     ]
   },
   {
+    "id": "2026-batch_IMG_9878_1_DxO.jpg",
+    "file": "batch_IMG_9878_1_DxO.jpg",
+    "year": 2026,
+    "path": "/photos/2026/batch_IMG_9878_1_DxO.jpg",
+    "width": 2048,
+    "height": 1365,
+    "make": "Canon",
+    "model": "Canon EOS 80D",
+    "date": "2026-10-26T12:25:09.000Z",
+    "iso": 8000,
+    "fNumber": 6.3,
+    "exposureTime": 0.003125,
+    "focalLength": 371,
+    "lensModel": "Canon EF 100-400mm f/4.5-5.6L IS II USM",
+    "flash": "Flash did not fire, compulsory flash mode",
+    "software": [
+      "DxO PhotoLab 9"
+    ]
+  },
+  {
+    "id": "2026-batch_IMG_9961-topaz-denoise-sharpen.jpg",
+    "file": "batch_IMG_9961-topaz-denoise-sharpen.jpg",
+    "year": 2026,
+    "path": "/photos/2026/batch_IMG_9961-topaz-denoise-sharpen.jpg",
+    "width": 2048,
+    "height": 1365,
+    "make": "Canon",
+    "model": "EOS 80D",
+    "date": "2026-10-26T14:53:45.000Z",
+    "iso": 320,
+    "fNumber": null,
+    "exposureTime": 0.0125,
+    "focalLength": null,
+    "lensModel": "Old Pentax 28-80mm f/3.5-4.5 K Mount Reverse Mounted",
+    "flash": "Flash fired, compulsory flash mode",
+    "software": [
+      "RawTherapee",
+      "Topaz Photo AI"
+    ]
+  },
+  {
+    "id": "2026-batch_IMG_0047-topaz-denoise-sharpen.jpg",
+    "file": "batch_IMG_0047-topaz-denoise-sharpen.jpg",
+    "year": 2026,
+    "path": "/photos/2026/batch_IMG_0047-topaz-denoise-sharpen.jpg",
+    "width": 2048,
+    "height": 1365,
+    "make": "Canon",
+    "model": "EOS 80D",
+    "date": "2026-12-05T11:15:31.000Z",
+    "iso": 160,
+    "fNumber": null,
+    "exposureTime": 0.0125,
+    "focalLength": null,
+    "lensModel": "Old Pentax 28-80mm f/3.5-4.5 K Mount Reverse Mounted",
+    "flash": "Flash fired, compulsory flash mode",
+    "software": [
+      "RawTherapee",
+      "Topaz Photo AI"
+    ]
+  },
+  {
     "id": "2026-batch_IMG_1956-topaz-denoise-sharpen.jpg",
     "file": "batch_IMG_1956-topaz-denoise-sharpen.jpg",
     "year": 2026,
