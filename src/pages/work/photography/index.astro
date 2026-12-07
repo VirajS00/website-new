@@ -95,6 +95,16 @@ const colors = [
                     globalIndex < sortedPhotos.length - 1
                       ? `lightbox-${globalIndex + 1}`
                       : null;
+                  const isAboveTheFold = globalIndex < 4;
+                  const isLcpCandidate = globalIndex < 2;
+                  const aspectRatio =
+                    photo.width && photo.height
+                      ? photo.width / photo.height
+                      : 1.5;
+                  const lightboxSizes =
+                    aspectRatio < 1
+                      ? `(max-width: 768px) 92vw, ${Math.round(70 * aspectRatio)}vh`
+                      : "(max-width: 768px) 92vw, 85vw";
                   return (
                     <div class="thumbnail-wrapper">
                       <button
@@ -105,11 +115,14 @@ const colors = [
                         <Picture
                           src={images[`/public${photo.path}`]()}
                           alt={photo.file}
-                          formats={["avif", "webp", "jpeg"]}
+                          formats={["avif", "webp"]}
                           fallbackFormat="jpeg"
-                          loading="lazy"
-                          width={photo.width}
-                          height={photo.height}
+                          width={800}
+                          widths={[480, 800]}
+                          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px"
+                          loading={isAboveTheFold ? "eager" : "lazy"}
+                          decoding={isLcpCandidate ? "sync" : "async"}
+                          fetchpriority={isLcpCandidate ? "high" : undefined}
                         />
                       </button>
 
@@ -131,12 +144,16 @@ const colors = [
                           <Picture
                             src={images[`/public${photo.path}`]()}
                             alt={photo.file}
-                            formats={["avif", "webp", "jpeg"]}
+                            formats={["avif", "webp"]}
                             fallbackFormat="jpeg"
+                            widths={[800, 1440, 1920]}
+                            sizes={lightboxSizes}
                             loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
                             width={photo.width}
                             height={photo.height}
-                            style={`aspect-ratio: ${photo.width} / ${photo.height}; max-width: min(100%, calc(70vh * ${photo.width / photo.height})); background-color: #f0f0f0;`}
+                            style={`aspect-ratio: ${photo.width} / ${photo.height}; max-width: min(100%, calc(70vh * ${aspectRatio})); background-color: #f0f0f0;`}
                           />
                           {(photo.make ||
                             photo.focalLength ||

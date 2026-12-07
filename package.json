@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "optimize-photos": "node optimize-photos.js",
+    "build": "node optimize-photos.js && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
